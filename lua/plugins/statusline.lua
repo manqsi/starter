@@ -2,35 +2,51 @@ return {
   "nvim-lualine/lualine.nvim",
   event = "VeryLazy",
   dependencies = {
-    "nvim-tree/nvim-web-devicons",
+    "Mirsmog/real-icons.nvim",
   },
   config = function()
     local lualine = require "lualine"
-
-    local conditions = {
-      buffer_not_empty = function()
-        return vim.fn.empty(vim.fn.expand "%:t") ~= 1
-      end,
-      hide_in_width = function()
-        return vim.fn.winwidth(0) > 80
-      end,
-    }
+    local real_icons = require "real-icons.integrations.lualine"
 
     local config = {
       options = {
         globalstatus = true,
         icons_enabled = true,
         theme = "auto",
+        refresh = { statusline = 1000 },
         component_separators = { left = "", right = "" },
         section_separators = { left = "", right = "" },
       },
       sections = {
         lualine_a = { "mode" },
         lualine_b = { "branch" },
-        lualine_c = { "filename" },
-        lualine_x = { "encoding", "fileformat", "filetype" },
+        lualine_c = {
+          {
+            real_icons.component,
+            padding = { left = 1, right = 0 },
+          },
+          {
+            "filename",
+            path = 0,
+            file_status = true,
+            symbols = {
+              modified = "●",
+              readonly = "󰌾",
+              unnamed = "[No Name]",
+            },
+          },
+        },
+        lualine_x = { "diagnostics" },
         lualine_y = { "progress" },
-        lualine_z = { "location" },
+        lualine_z = {
+          "location",
+          {
+            function()
+              return os.date "%H:%M:%S"
+            end,
+            icon = "",
+          },
+        },
       },
       inactive_sections = {
         lualine_c = { "filename" },

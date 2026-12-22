@@ -3,6 +3,7 @@ return {
   branch = "0.1.x",
   dependencies = {
     "nvim-lua/plenary.nvim",
+    "Mirsmog/real-icons.nvim",
     "nvim-telescope/telescope-fzf-native.nvim",
     build = "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release && cmake --install build --prefix build",
   },
@@ -17,6 +18,9 @@ return {
   config = function()
     require("telescope").setup {
       defaults = {
+        preview = {
+          treesitter = false,
+        },
         layout_strategy = "horizontal",
         layout_config = {
           horizontal = {
@@ -42,5 +46,6 @@ return {
       },
     }
     pcall(require("telescope").load_extension, "fzf")
+    pcall(require("real-icons.integrations.telescope").setup)
   end,
 }

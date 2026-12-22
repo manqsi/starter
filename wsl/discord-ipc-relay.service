@@ -1,0 +1,12 @@
+[Unit]
+Description=Discord IPC relay for Neovim in WSL2
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c 'exec /usr/bin/socat UNIX-LISTEN:/var/run/discord-ipc-0,fork,group=zaenuril,umask=007 EXEC:"/mnt/c/Users/zainu/go/bin/npiperelay.exe -ep -s //./pipe/discord-ipc-0",nofork'
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -3,7 +3,7 @@ return {
   branch = "v3.x",
   dependencies = {
     "nvim-lua/plenary.nvim",
-    "nvim-tree/nvim-web-devicons",
+    "Mirsmog/real-icons.nvim",
     "MunifTanjim/nui.nvim",
   },
   cmd = "Neotree",
@@ -12,6 +12,8 @@ return {
     { "<leader>o", "<cmd>Neotree focus<cr>", desc = "Focus Neotree" },
   },
   config = function()
+    local real_icons = require "real-icons.integrations.neo_tree"
+
     require("neo-tree").setup {
       close_if_last_window = false,
       popup_border_style = "rounded",
@@ -34,6 +36,7 @@ return {
           expander_highlight = "NeoTreeExpander",
         },
         icon = {
+          provider = real_icons.provider,
           folder_closed = "",
           folder_open = "",
           folder_empty = "󰜌",
@@ -65,9 +68,9 @@ return {
       },
       filesystem = {
         filtered_items = {
-          visible = false,
-          hide_dotfiles = true,
-          hide_gitignored = true,
+          visible = true,
+          hide_dotfiles = false,
+          hide_gitignored = false,
         },
         follow_current_file = {
           enabled = true,

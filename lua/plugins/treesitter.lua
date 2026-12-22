@@ -8,11 +8,15 @@ return {
     ensure_installed = {
       "lua",
       "vim",
+      "go",
       "python",
       "cpp",
       "javascript",
       "typescript",
       "bash",
+      "c",
+      "asm",
+      "nasm",
     },
 },
 }

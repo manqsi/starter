@@ -1,6 +1,7 @@
 return {
   "goolord/alpha-nvim",
-  dependencies = { "nvim-tree/nvim-web-devicons" },
+  lazy = false,
+  dependencies = { "Mirsmog/real-icons.nvim" },
   config = function()
     local alpha = require("alpha")
     local dashboard = require("alpha.themes.dashboard")
@@ -22,7 +23,7 @@ return {
       [[             |/                 |/   E V A N G E L I O N        ]],
     }
     
-    -- Footer
+    -- Footer           
     dashboard.section.footer.val = "Welcome To My Playground"
 
     -- Buttons

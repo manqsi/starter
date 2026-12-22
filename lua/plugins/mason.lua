@@ -15,11 +15,14 @@ return {
       require("mason-lspconfig").setup {
         ensure_installed = {
           "lua_ls",
+          "gopls",
           "clangd",
           "pyright",
           "ts_ls",
           "html",
           "cssls",
+          "jsonls",
+          "yamlls",
           "rust_analyzer",
           "bashls",
         },

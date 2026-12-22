@@ -1,7 +1,6 @@
 return {
   defaults = { lazy = true },
-  -- Prefer `eldritch` as the installer default so the theme is applied
-  install = { colorscheme = { "eldritch" } },
+  install = { colorscheme = { "cyberdream" } },
 
   ui = {
     icons = {
